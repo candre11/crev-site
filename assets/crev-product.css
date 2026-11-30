@@ -37,7 +37,7 @@
 .crev-product__summary {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 0.2rem;
 }
 
 .crev-product__summary > * {
@@ -152,6 +152,7 @@
 
 .crev-product .product__title h1 {
   font-size: clamp(2rem, 3vw, 2.8rem);
+  line-height: 1.15;
 }
 
 .crev-product .price,
@@ -164,13 +165,22 @@
 
 .crev-product .price__container {
   justify-content: flex-start;
+  margin-bottom: 0;
+}
+
+.crev-product .price {
+  line-height: 1.2;
+}
+
+.crev-product__summary .installment {
+  margin-block: 0;
 }
 
 .crev-product .crev-product__colour {
   margin: 0;
   color: #876b54;
   font-size: 1.5rem;
-  line-height: 1.3;
+  line-height: 1.2;
 }
 
 .crev-product .product__description {
@@ -190,12 +200,12 @@
 
 .crev-product .product-form__input--crev-size input[type='radio'] + label {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   min-width: 2.8rem;
   min-height: 4.4rem;
   margin: 0;
-  padding: 0;
+  padding: 0.2rem 0 0;
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -269,10 +279,6 @@
   .crev-product {
     /* The summary is measured so real titles, prices and size rows fit above the fold. */
     --crev-image-height: max(16rem, calc(100svh - var(--header-height, 6.4rem) - var(--crev-summary-height, 19rem) - 4rem));
-  }
-
-  .crev-product__summary {
-    gap: 0.6rem;
   }
 }
 

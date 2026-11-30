@@ -158,13 +158,17 @@
                   {%- unless section.settings.crev_product_layout -%}
                     {% render 'crev-product-tax-note' %}
                   {%- endunless -%}
-                  <div {{ block.shopify_attributes }}>
+                  {%- capture crev_installment_form -%}
                     {%- assign product_form_installment_id = 'product-form-installment-' | append: section.id -%}
                     {%- form 'product', product, id: product_form_installment_id, class: 'installment caption-large' -%}
                       <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
-                      {{ form | payment_terms }}
+                      {%- capture crev_payment_terms -%}{{ form | payment_terms }}{%- endcapture -%}
+                      {{ crev_payment_terms }}
                     {%- endform -%}
-                  </div>
+                  {%- endcapture -%}
+                  {%- unless section.settings.crev_product_layout and crev_payment_terms == blank -%}
+                    <div {{ block.shopify_attributes }}>{{ crev_installment_form }}</div>
+                  {%- endunless -%}
                 {%- when 'inventory' -%}
                   <p
                     class="product__inventory{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}{% if product.selected_or_first_available_variant.inventory_management != 'shopify' %} visibility-hidden{% endif %}"
