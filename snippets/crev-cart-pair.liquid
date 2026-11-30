@@ -17,12 +17,11 @@
   endfor
 
   assign crev_pair_handle = ''
+  assign crev_pair_title = 'l’altra maglia'
   if crev_has_cream and crev_has_camo == false
     assign crev_pair_handle = 'tribe-longsleeve-camo'
-    assign crev_pair_title = 'Camo Tribe Longsleeve'
   elsif crev_has_camo and crev_has_cream == false
     assign crev_pair_handle = 'cream-tribe-longsleeve'
-    assign crev_pair_title = 'Cream Tribe Longsleeve'
   endif
 -%}
 {%- if crev_pair_handle != blank -%}

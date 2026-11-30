@@ -142,6 +142,14 @@
                       price_class: 'price--large'
                     -%}
                   </div>
+                  {%- if section.settings.crev_product_layout -%}
+                    {%- case product.handle -%}
+                      {%- when 'cream-tribe-longsleeve' -%}
+                        <p class="crev-product__colour">BROWN CAMO</p>
+                      {%- when 'tribe-longsleeve-camo' -%}
+                        <p class="crev-product__colour">GREEN CAMO</p>
+                    {%- endcase -%}
+                  {%- endif -%}
                   {%- if product.quantity_price_breaks_configured? -%}
                     <div class="volume-pricing-note" id="Volume-Note-{{ section.id }}">
                       <span>{{ 'products.product.volume_pricing.note' | t }}</span>
