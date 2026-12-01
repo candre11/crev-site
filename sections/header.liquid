@@ -6,9 +6,6 @@
       assign has_navigation = true
     endif
   endif
-  if request.page_type == 'product'
-    assign has_navigation = false
-  endif
   assign is_crev_home = false
   if request.page_type == 'index' and template.suffix == blank
     assign is_crev_home = true
@@ -248,11 +245,10 @@
         {% render 'header-search', input_id: 'Search-In-Modal' %}
       {%- endif -%}
 
-      {%- if request.page_type == 'product' -%}
-        <a href="{{ routes.root_url }}" class="header__icon header__icon--home link focus-inset" aria-label="Home">
-          <span class="crev-header-label">HOME</span>
-        </a>
-      {%- elsif shop.customer_accounts_enabled -%}
+      <a href="{{ routes.root_url }}" class="header__icon header__icon--home link focus-inset"{% if is_crev_home %} aria-current="page"{% endif %}>
+        <span class="crev-header-label">HOME</span>
+      </a>
+      {%- if shop.customer_accounts_enabled -%}
         <shopify-account
           menu="{{ settings.customer_account_menu | default: 'customer-account-main-menu' }}"
           class="header__icon header__icon--account link focus-inset"
@@ -271,7 +267,7 @@
         {%- endcase -%}
       {%- endfor -%}
 
-      <a href="{{ routes.cart_url }}" class="header__icon header__icon--cart link focus-inset" id="cart-icon-bubble">
+      <a href="{{ routes.cart_url }}" class="header__icon header__icon--cart link focus-inset" id="cart-icon-bubble"{% if request.page_type == 'cart' %} aria-current="page"{% endif %}>
         <span class="crev-header-label">BAG</span>
         <span class="visually-hidden">{{ 'templates.cart.cart' | t }}</span>
         {%- if cart != empty -%}

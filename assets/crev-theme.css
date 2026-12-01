@@ -28,38 +28,26 @@
   text-transform: uppercase;
 }
 
-/* Product pages have their own compact navigation; the homepage stays unchanged. */
-.crev-storefront--product .header-wrapper {
+/* Every storefront page uses the same navigation and logo. */
+.crev-storefront .header-wrapper {
   border-bottom: 0;
   background: #fffde7;
 }
 
-.crev-storefront--product .header {
-  display: flex;
-  justify-content: space-between;
+.crev-storefront .header {
+  display: grid;
+  grid-template-areas: 'left-icons heading icons';
+  grid-template-columns: minmax(4.4rem, 1fr) auto minmax(0, 1fr);
   max-width: none;
   min-height: 6.4rem;
   padding: 1rem clamp(1.6rem, 3vw, 4rem);
 }
 
-.crev-storefront--product .header__heading {
+.crev-storefront .header__heading {
   margin: 0;
 }
 
-.crev-product-brand {
-  display: flex;
-  align-items: center;
-  padding: 0;
-  min-height: 4.4rem;
-}
-
-.crev-product-brand__logo {
-  display: block;
-  width: clamp(10rem, 13vw, 15rem);
-  height: auto;
-}
-
-.crev-storefront--product .header__icons {
+.crev-storefront .header__icons {
   padding: 0;
   gap: 0.4rem;
   color: #000;
@@ -91,6 +79,17 @@
   transform: scale(1.05);
 }
 
+.header__icon[aria-current='page'] .crev-header-label,
+body:has(cart-drawer.active) .header__icon--cart .crev-header-label {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+body:has(cart-drawer.active) .header__icon--home .crev-header-label {
+  text-decoration: none;
+}
+
 /* On the homepage, the controls sit over the photo without a separate bar. */
 .crev-storefront--index .section-header {
   position: absolute;
@@ -114,6 +113,7 @@
 }
 
 .crev-storefront--index .crev-account-avatar,
+.crev-storefront--index .header__icon--home,
 .crev-storefront--index .header__icon--cart,
 .crev-storefront--index .header__icon--menu {
   color: #fffde7;
@@ -185,13 +185,6 @@
   font-size: clamp(3.2rem, 5vw, 4.8rem);
 }
 
-.crev-about__logo {
-  display: block;
-  width: 18rem;
-  height: auto;
-  margin: 0 auto 3.2rem;
-}
-
 .crev-about__text {
   font-size: 2rem;
 }
@@ -218,7 +211,7 @@ shopify-account.header__icon:focus-within .crev-account-avatar {
 }
 
 .crev-header-brand {
-  padding-block: 0;
+  padding: 0;
   line-height: 1;
 }
 
@@ -316,10 +309,20 @@ shopify-account.header__icon:focus-within .crev-account-avatar {
 }
 
 @media screen and (max-width: 749px) {
-  .header.header--mobile-center {
-    grid-template-columns: minmax(4.4rem, 1fr) auto minmax(4.4rem, 1fr);
-    column-gap: 0.8rem;
-    padding-inline: 1.5rem;
+  .crev-storefront .header.header--mobile-center {
+    grid-template-columns: 4.4rem minmax(0, 1fr) auto;
+    column-gap: 0.4rem;
+    padding-inline: 1.2rem;
+  }
+
+  .crev-storefront .header__icons {
+    gap: 0;
+  }
+
+  .crev-storefront .header__icon--home,
+  .crev-storefront .header__icon--cart {
+    min-width: 3.6rem;
+    padding-inline: 0.3rem;
   }
 
   .crev-acronym {
