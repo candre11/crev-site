@@ -43,6 +43,7 @@
     <product-form
       class="product-form{% if crev_require_size %} crev-size-pending{% endif %}"
       data-crev-size-selection="{{ crev_require_size }}"
+      {% if crev_product_layout %}data-crev-add-label="BAG IT"{% endif %}
       data-hide-errors="{{ gift_card_recipient_feature_active }}"
       data-section-id="{{ section.id }}"
     >
@@ -110,7 +111,7 @@
               {%- elsif product.selected_or_first_available_variant.available == false or quantity_rule_soldout -%}
                 {{ 'products.product.sold_out' | t }}
               {%- else -%}
-                {{ 'products.product.add_to_cart' | t }}
+                {%- if crev_product_layout -%}BAG IT{%- else -%}{{ 'products.product.add_to_cart' | t }}{%- endif -%}
               {%- endif -%}
             </span>
             {%- render 'loading-spinner' -%}

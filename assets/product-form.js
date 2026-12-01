@@ -141,6 +141,7 @@ if (!customElements.get('product-form')) {
       }
 
       toggleSubmitButton(disable = true, text) {
+        const addToCartText = this.dataset.crevAddLabel || window.variantStrings.addToCart;
         if (this.dataset.crevSizeSelection === 'true') {
           const pending = this.crevSizeSelectionPending;
           this.classList.toggle('crev-size-pending', pending);
@@ -153,14 +154,14 @@ if (!customElements.get('product-form')) {
             this.submitButtonText.textContent = 'Seleziona la taglia';
             return;
           }
-          if (disable && !text) text = window.variantStrings.addToCart;
+          if (disable && !text) text = addToCartText;
         }
         if (disable) {
           this.submitButton.setAttribute('disabled', 'disabled');
           if (text) this.submitButtonText.textContent = text;
         } else {
           this.submitButton.removeAttribute('disabled');
-          this.submitButtonText.textContent = window.variantStrings.addToCart;
+          this.submitButtonText.textContent = addToCartText;
         }
       }
 
