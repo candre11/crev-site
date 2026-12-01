@@ -265,7 +265,7 @@
                       {%- endif -%}
                     </span>
                     <label
-                      class="quantity__label form__label"
+                      class="quantity__label {% if section.settings.crev_product_layout %}visually-hidden{% else %}form__label{% endif %}"
                       for="Quantity-{{ section.id }}"
                       aria-labelledby="quantity-label-{{ section.id }}"
                     >

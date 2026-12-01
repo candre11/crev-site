@@ -61,6 +61,10 @@
   margin-block: 0;
 }
 
+.crev-product .crev-product__purchase .product-form__quantity {
+  margin-bottom: 0.8rem;
+}
+
 .crev-product .crev-product__purchase .product__description {
   margin-block: 0;
 }
@@ -381,14 +385,14 @@
 }
 
 .crev-product product-form[data-crev-size-selection='true'] .product-form__submit {
-  background: #fff;
-  color: #000;
+  background: #000;
+  color: #fffde7;
   border: 1px solid #000;
 }
 
 .crev-product product-form.crev-size-pending .product-form__submit {
   background: #000;
-  color: #fff;
+  color: #fffde7;
   border: 1px solid #000;
 }
 
